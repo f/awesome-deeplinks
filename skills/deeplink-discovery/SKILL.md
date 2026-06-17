@@ -125,8 +125,10 @@ Every app entry must keep this table shape:
 ```md
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `app://<route>` | `app://example` | What this route does and how it was verified. |
+| `app://<route>` | [`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample) | What this route does and how it was verified. |
 ```
+
+Example links should be clickable code links through the repo opener: ``[`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample)``.
 
 Description wording:
 

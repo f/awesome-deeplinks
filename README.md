@@ -70,9 +70,11 @@ Every app lives under its own third-level heading and uses this exact table shap
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `scheme://<route>` | `scheme://example` | What the link appears to do and where the evidence came from. |
+| `scheme://<route>` | [`scheme://example`](https://f.github.io/awesome-deeplinks/open.html?url=scheme%3A%2F%2Fexample) | What the link appears to do and where the evidence came from. |
 
 Use placeholders for private values, such as `<workspace-id>`, `<repo-owner>`, `<channel-id>`, and `<absolute-path>`.
+
+Example links use the repo's static opener because GitHub strips direct custom-scheme links from rendered Markdown. The visible text remains the actual deeplink.
 
 ## Extractor
 
@@ -150,8 +152,8 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `onepassword8://<route>` | `onepassword8://` | Opens 1Password 8 app routes. |
-| `onepassword://<route>` | `onepassword://` | Opens 1Password app routes. |
+| `onepassword8://<route>` | [`onepassword8://`](https://f.github.io/awesome-deeplinks/open.html?url=onepassword8%3A%2F%2F) | Opens 1Password 8 app routes. |
+| `onepassword://<route>` | [`onepassword://`](https://f.github.io/awesome-deeplinks/open.html?url=onepassword%3A%2F%2F) | Opens 1Password app routes. |
 
 ### Beeper
 
@@ -160,7 +162,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `beeper://<route>` | `beeper://` | Opens Beeper app routes. |
+| `beeper://<route>` | [`beeper://`](https://f.github.io/awesome-deeplinks/open.html?url=beeper%3A%2F%2F) | Opens Beeper app routes. |
 
 ### ChatGPT
 
@@ -169,9 +171,9 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `chatgpt://<route>` | `chatgpt://` | Opens ChatGPT app routes. |
-| `com.openai.chat://<route>` | `com.openai.chat://` | Handles ChatGPT auth callback routes. |
-| `openai://<route>` | `openai://` | Opens OpenAI app routes. |
+| `chatgpt://<route>` | [`chatgpt://`](https://f.github.io/awesome-deeplinks/open.html?url=chatgpt%3A%2F%2F) | Opens ChatGPT app routes. |
+| `com.openai.chat://<route>` | [`com.openai.chat://`](https://f.github.io/awesome-deeplinks/open.html?url=com.openai.chat%3A%2F%2F) | Handles ChatGPT auth callback routes. |
+| `openai://<route>` | [`openai://`](https://f.github.io/awesome-deeplinks/open.html?url=openai%3A%2F%2F) | Opens OpenAI app routes. |
 
 ### Claude
 
@@ -180,29 +182,29 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `claude://` | `claude://` | Opens Claude. |
-| `claude://cowork/new?q=<text>&folder=<path>&file=<path>` | `claude://cowork/new?q=Review%20this&folder=/Users/me/project&file=/Users/me/project/app.ts` | Starts Cowork with prompt, folder, and file context. |
-| `claude://cowork/shared-artifact?uuid=<uuid>` | `claude://cowork/shared-artifact?uuid=00000000-0000-0000-0000-000000000000` | Opens a shared Cowork artifact. |
-| `claude://code/new?q=<text>` | `claude://code/new?q=Fix%20the%20tests` | Starts Claude Code with a prompt. |
-| `claude://code/new?prompt=<text>&folder=<path>` | `claude://code/new?prompt=Refactor%20auth&folder=/Users/me/project` | Starts Claude Code in a folder. |
-| `claude://resume?session=<uuid>` | `claude://resume?session=00000000-0000-0000-0000-000000000000` | Candidate session resume route. |
-| `claude://login/google-auth?code=<code>&anon_id=<id>` | `claude://login/google-auth?code=AUTH_CODE&anon_id=anon_123` | Completes Google login. |
-| `claude://claude.ai/magic-link#<token>:<secret>` | `claude://claude.ai/magic-link#token:secret` | Completes magic-link login. |
-| `claude://claude.ai/sso-callback?...` | `claude://claude.ai/sso-callback?code=AUTH_CODE&state=STATE` | Completes SSO login. |
-| `claude://claude.ai/mcp-auth-callback/sdk?...` | `claude://claude.ai/mcp-auth-callback/sdk?code=AUTH_CODE&state=STATE` | Completes MCP SDK auth. |
-| `claude://claude.ai/new?q=<text>` | `claude://claude.ai/new?q=Draft%20a%20plan` | Starts a new Claude chat. |
-| `claude://claude.ai/chat/<conversation-uuid>` | `claude://claude.ai/chat/00000000-0000-0000-0000-000000000000` | Opens a Claude chat. |
-| `claude://claude.ai/project/<project-uuid>` | `claude://claude.ai/project/00000000-0000-0000-0000-000000000000` | Opens a Claude project. |
-| `claude://claude.ai/settings/...` | `claude://claude.ai/settings/profile` | Opens Claude settings. |
-| `claude://claude.ai/admin-settings/...` | `claude://claude.ai/admin-settings/members` | Opens admin settings. |
-| `claude://claude.ai/customize/...` | `claude://claude.ai/customize/styles` | Opens customization routes. |
-| `claude://claude.ai/customize/plugins/new?marketplace=<id>&plugin=<id>` | `claude://claude.ai/customize/plugins/new?marketplace=market&plugin=plugin` | Opens plugin customization. |
-| `claude://claude.ai/create/...` | `claude://claude.ai/create/artifact` | Opens create routes. |
-| `claude://claude.ai/tasks/...` | `claude://claude.ai/tasks/list` | Opens task lists. |
-| `claude://claude.ai/task/...` | `claude://claude.ai/task/00000000-0000-0000-0000-000000000000` | Opens a task. |
-| `claude://claude.ai/space/...` | `claude://claude.ai/space/00000000-0000-0000-0000-000000000000` | Opens a space. |
-| `claude://claude.ai/local_sessions/...` | `claude://claude.ai/local_sessions/00000000-0000-0000-0000-000000000000` | Opens local sessions. |
-| `claude://claude.ai/claude-code-desktop/...` | `claude://claude.ai/claude-code-desktop/session` | Opens Claude Code Desktop routes. |
+| `claude://` | [`claude://`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2F) | Opens Claude. |
+| `claude://cowork/new?q=<text>&folder=<path>&file=<path>` | [`claude://cowork/new?q=Review%20this&folder=/Users/me/project&file=/Users/me/project/app.ts`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcowork%2Fnew%3Fq%3DReview%2520this%26folder%3D%2FUsers%2Fme%2Fproject%26file%3D%2FUsers%2Fme%2Fproject%2Fapp.ts) | Starts Cowork with prompt, folder, and file context. |
+| `claude://cowork/shared-artifact?uuid=<uuid>` | [`claude://cowork/shared-artifact?uuid=00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcowork%2Fshared-artifact%3Fuuid%3D00000000-0000-0000-0000-000000000000) | Opens a shared Cowork artifact. |
+| `claude://code/new?q=<text>` | [`claude://code/new?q=Fix%20the%20tests`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fnew%3Fq%3DFix%2520the%2520tests) | Starts Claude Code with a prompt. |
+| `claude://code/new?prompt=<text>&folder=<path>` | [`claude://code/new?prompt=Refactor%20auth&folder=/Users/me/project`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fnew%3Fprompt%3DRefactor%2520auth%26folder%3D%2FUsers%2Fme%2Fproject) | Starts Claude Code in a folder. |
+| `claude://resume?session=<uuid>` | [`claude://resume?session=00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fresume%3Fsession%3D00000000-0000-0000-0000-000000000000) | Candidate session resume route. |
+| `claude://login/google-auth?code=<code>&anon_id=<id>` | [`claude://login/google-auth?code=AUTH_CODE&anon_id=anon_123`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Flogin%2Fgoogle-auth%3Fcode%3DAUTH_CODE%26anon_id%3Danon_123) | Completes Google login. |
+| `claude://claude.ai/magic-link#<token>:<secret>` | [`claude://claude.ai/magic-link#token:secret`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fmagic-link%23token%3Asecret) | Completes magic-link login. |
+| `claude://claude.ai/sso-callback?...` | [`claude://claude.ai/sso-callback?code=AUTH_CODE&state=STATE`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fsso-callback%3Fcode%3DAUTH_CODE%26state%3DSTATE) | Completes SSO login. |
+| `claude://claude.ai/mcp-auth-callback/sdk?...` | [`claude://claude.ai/mcp-auth-callback/sdk?code=AUTH_CODE&state=STATE`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fmcp-auth-callback%2Fsdk%3Fcode%3DAUTH_CODE%26state%3DSTATE) | Completes MCP SDK auth. |
+| `claude://claude.ai/new?q=<text>` | [`claude://claude.ai/new?q=Draft%20a%20plan`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fnew%3Fq%3DDraft%2520a%2520plan) | Starts a new Claude chat. |
+| `claude://claude.ai/chat/<conversation-uuid>` | [`claude://claude.ai/chat/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fchat%2F00000000-0000-0000-0000-000000000000) | Opens a Claude chat. |
+| `claude://claude.ai/project/<project-uuid>` | [`claude://claude.ai/project/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fproject%2F00000000-0000-0000-0000-000000000000) | Opens a Claude project. |
+| `claude://claude.ai/settings/...` | [`claude://claude.ai/settings/profile`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fsettings%2Fprofile) | Opens Claude settings. |
+| `claude://claude.ai/admin-settings/...` | [`claude://claude.ai/admin-settings/members`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fadmin-settings%2Fmembers) | Opens admin settings. |
+| `claude://claude.ai/customize/...` | [`claude://claude.ai/customize/styles`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fcustomize%2Fstyles) | Opens customization routes. |
+| `claude://claude.ai/customize/plugins/new?marketplace=<id>&plugin=<id>` | [`claude://claude.ai/customize/plugins/new?marketplace=market&plugin=plugin`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fcustomize%2Fplugins%2Fnew%3Fmarketplace%3Dmarket%26plugin%3Dplugin) | Opens plugin customization. |
+| `claude://claude.ai/create/...` | [`claude://claude.ai/create/artifact`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fcreate%2Fartifact) | Opens create routes. |
+| `claude://claude.ai/tasks/...` | [`claude://claude.ai/tasks/list`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Ftasks%2Flist) | Opens task lists. |
+| `claude://claude.ai/task/...` | [`claude://claude.ai/task/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Ftask%2F00000000-0000-0000-0000-000000000000) | Opens a task. |
+| `claude://claude.ai/space/...` | [`claude://claude.ai/space/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fspace%2F00000000-0000-0000-0000-000000000000) | Opens a space. |
+| `claude://claude.ai/local_sessions/...` | [`claude://claude.ai/local_sessions/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Flocal_sessions%2F00000000-0000-0000-0000-000000000000) | Opens local sessions. |
+| `claude://claude.ai/claude-code-desktop/...` | [`claude://claude.ai/claude-code-desktop/session`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fclaude-code-desktop%2Fsession) | Opens Claude Code Desktop routes. |
 
 ### Codex
 
@@ -211,21 +213,21 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `codex://threads/new?prompt=<text>&originUrl=<url>&path=<directory>` | `codex://threads/new?prompt=Fix%20CI&originUrl=git@github.com:openai/example.git&path=/Users/me/project` | Starts a new Codex thread. |
-| `codex://new?prompt=<text>&originUrl=<url>&path=<directory>` | `codex://new?prompt=Review%20this&originUrl=git@github.com:openai/example.git&path=/Users/me/project` | Starts a new Codex thread. |
-| `codex://threads/<conversation-uuid>` | `codex://threads/00000000-0000-0000-0000-000000000000` | Opens a Codex thread. |
-| `codex://settings` | `codex://settings` | Opens settings. |
-| `codex://settings/browser-use` | `codex://settings/browser-use` | Opens browser-use settings. |
-| `codex://settings/computer-use/google-chrome` | `codex://settings/computer-use/google-chrome` | Opens Chrome computer-use settings. |
-| `codex://settings/connections` | `codex://settings/connections` | Opens connections settings. |
-| `codex://skills` | `codex://skills` | Opens skills. |
-| `codex://automations` | `codex://automations` | Opens automation creation. |
-| `codex://codex-app/apply-config` | `codex://codex-app/apply-config` | Applies Codex app config. |
-| `codex://connector/oauth_callback?...&returnTo=<optional>` | `codex://connector/oauth_callback?code=AUTH_CODE&state=STATE&returnTo=settings` | Completes connector OAuth. |
-| `codex://plugins/install/<pluginName>?marketplace=<marketplaceName>` | `codex://plugins/install/browser-use?marketplace=openai-bundled` | Installs a marketplace plugin. |
-| `codex://plugins/<pluginName>?marketplacePath=<path>[&mode=share]` | `codex://plugins/browser-use?marketplacePath=/Users/me/marketplace.json&mode=share` | Opens plugin details or share flow. |
-| `codex://plugins/<pluginName>?hostId=<hostId>&source=manage` | `codex://plugins/browser-use?hostId=local&source=manage` | Opens plugin management. |
-| `codex://pets/install?name=<name>&imageUrl=<image-url>&description=<optional>` | `codex://pets/install?name=Orbit&imageUrl=https%3A%2F%2Fexample.com%2Forbit.png&description=Desk%20pet` | Installs a Codex pet. |
+| `codex://threads/new?prompt=<text>&originUrl=<url>&path=<directory>` | [`codex://threads/new?prompt=Fix%20CI&originUrl=git@github.com:openai/example.git&path=/Users/me/project`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2Fnew%3Fprompt%3DFix%2520CI%26originUrl%3Dgit%40github.com%3Aopenai%2Fexample.git%26path%3D%2FUsers%2Fme%2Fproject) | Starts a new Codex thread. |
+| `codex://new?prompt=<text>&originUrl=<url>&path=<directory>` | [`codex://new?prompt=Review%20this&originUrl=git@github.com:openai/example.git&path=/Users/me/project`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fnew%3Fprompt%3DReview%2520this%26originUrl%3Dgit%40github.com%3Aopenai%2Fexample.git%26path%3D%2FUsers%2Fme%2Fproject) | Starts a new Codex thread. |
+| `codex://threads/<conversation-uuid>` | [`codex://threads/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2F00000000-0000-0000-0000-000000000000) | Opens a Codex thread. |
+| `codex://settings` | [`codex://settings`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings) | Opens settings. |
+| `codex://settings/browser-use` | [`codex://settings/browser-use`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fbrowser-use) | Opens browser-use settings. |
+| `codex://settings/computer-use/google-chrome` | [`codex://settings/computer-use/google-chrome`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fcomputer-use%2Fgoogle-chrome) | Opens Chrome computer-use settings. |
+| `codex://settings/connections` | [`codex://settings/connections`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fconnections) | Opens connections settings. |
+| `codex://skills` | [`codex://skills`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fskills) | Opens skills. |
+| `codex://automations` | [`codex://automations`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fautomations) | Opens automation creation. |
+| `codex://codex-app/apply-config` | [`codex://codex-app/apply-config`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fcodex-app%2Fapply-config) | Applies Codex app config. |
+| `codex://connector/oauth_callback?...&returnTo=<optional>` | [`codex://connector/oauth_callback?code=AUTH_CODE&state=STATE&returnTo=settings`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fconnector%2Foauth_callback%3Fcode%3DAUTH_CODE%26state%3DSTATE%26returnTo%3Dsettings) | Completes connector OAuth. |
+| `codex://plugins/install/<pluginName>?marketplace=<marketplaceName>` | [`codex://plugins/install/browser-use?marketplace=openai-bundled`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fplugins%2Finstall%2Fbrowser-use%3Fmarketplace%3Dopenai-bundled) | Installs a marketplace plugin. |
+| `codex://plugins/<pluginName>?marketplacePath=<path>[&mode=share]` | [`codex://plugins/browser-use?marketplacePath=/Users/me/marketplace.json&mode=share`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fplugins%2Fbrowser-use%3FmarketplacePath%3D%2FUsers%2Fme%2Fmarketplace.json%26mode%3Dshare) | Opens plugin details or share flow. |
+| `codex://plugins/<pluginName>?hostId=<hostId>&source=manage` | [`codex://plugins/browser-use?hostId=local&source=manage`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fplugins%2Fbrowser-use%3FhostId%3Dlocal%26source%3Dmanage) | Opens plugin management. |
+| `codex://pets/install?name=<name>&imageUrl=<image-url>&description=<optional>` | [`codex://pets/install?name=Orbit&imageUrl=https%3A%2F%2Fexample.com%2Forbit.png&description=Desk%20pet`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fpets%2Finstall%3Fname%3DOrbit%26imageUrl%3Dhttps%253A%252F%252Fexample.com%252Forbit.png%26description%3DDesk%2520pet) | Installs a Codex pet. |
 
 ### Cursor
 
@@ -234,25 +236,25 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `cursor://<route>` | `cursor://anysphere.cursor-deeplink/` | Base Cursor deeplink handler. |
-| `cursor://<route>` | `cursor://anysphere.cursor-deeplink/command/create?name=test&content=` | Creates a command with name and content. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/createchat` | Creates or opens a chat. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/mcp/install?name=<server-name>&config=<base64-json>` | Installs an MCP server from encoded config. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/background-agent?bcId=<background-agent-id>` | Opens a background agent by ID. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/background-agent/setup` | Starts background agent setup. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/automations` | Opens Automations. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/automations/<route>` | Opens an Automations subroute. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/settings` | Opens settings. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/settings/background-composer` | Opens background composer settings. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/settings/plugins` | Opens plugin settings. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/prompt?text=<prompt>&workspace=<workspace-name>&mode=<mode>` | Prefills a prompt, workspace, and mode. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/command?name=<command-name>&text=<command-content>` | Creates a command. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/rule?name=<rule-name>&text=<rule-content>` | Creates a rule. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/pr-review?url=<pull-request-url>` | Opens PR review for a URL. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/plugin/add?id=<plugin-id>` | Opens plugin install for an ID. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/github-connect-callback?state=<state>&code=<code>` | Handles GitHub connection callback. |
-| `cursor://anysphere.cursor-deeplink/<route>` | `cursor://anysphere.cursor-deeplink/glass` | Opens or focuses the glass window. |
-| `cursor://file/<absolute-path>:<line>:<column>` | `cursor://file/Users/example/project/app.ts:1:1` | Opens a file at line and column. |
+| `cursor://<route>` | [`cursor://anysphere.cursor-deeplink/`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2F) | Base Cursor deeplink handler. |
+| `cursor://<route>` | [`cursor://anysphere.cursor-deeplink/command/create?name=test&content=`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fcommand%2Fcreate%3Fname%3Dtest%26content%3D) | Creates a command with name and content. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/createchat`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fcreatechat) | Creates or opens a chat. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/mcp/install?name=<server-name>&config=<base64-json>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fmcp%2Finstall%3Fname%3D%3Cserver-name%3E%26config%3D%3Cbase64-json%3E) | Installs an MCP server from encoded config. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/background-agent?bcId=<background-agent-id>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fbackground-agent%3FbcId%3D%3Cbackground-agent-id%3E) | Opens a background agent by ID. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/background-agent/setup`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fbackground-agent%2Fsetup) | Starts background agent setup. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/automations`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fautomations) | Opens Automations. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/automations/<route>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fautomations%2F%3Croute%3E) | Opens an Automations subroute. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/settings`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fsettings) | Opens settings. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/settings/background-composer`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fsettings%2Fbackground-composer) | Opens background composer settings. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/settings/plugins`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fsettings%2Fplugins) | Opens plugin settings. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/prompt?text=<prompt>&workspace=<workspace-name>&mode=<mode>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fprompt%3Ftext%3D%3Cprompt%3E%26workspace%3D%3Cworkspace-name%3E%26mode%3D%3Cmode%3E) | Prefills a prompt, workspace, and mode. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/command?name=<command-name>&text=<command-content>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fcommand%3Fname%3D%3Ccommand-name%3E%26text%3D%3Ccommand-content%3E) | Creates a command. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/rule?name=<rule-name>&text=<rule-content>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Frule%3Fname%3D%3Crule-name%3E%26text%3D%3Crule-content%3E) | Creates a rule. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/pr-review?url=<pull-request-url>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fpr-review%3Furl%3D%3Cpull-request-url%3E) | Opens PR review for a URL. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/plugin/add?id=<plugin-id>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fplugin%2Fadd%3Fid%3D%3Cplugin-id%3E) | Opens plugin install for an ID. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/github-connect-callback?state=<state>&code=<code>`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fgithub-connect-callback%3Fstate%3D%3Cstate%3E%26code%3D%3Ccode%3E) | Handles GitHub connection callback. |
+| `cursor://anysphere.cursor-deeplink/<route>` | [`cursor://anysphere.cursor-deeplink/glass`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Fanysphere.cursor-deeplink%2Fglass) | Opens or focuses the glass window. |
+| `cursor://file/<absolute-path>:<line>:<column>` | [`cursor://file/Users/example/project/app.ts:1:1`](https://f.github.io/awesome-deeplinks/open.html?url=cursor%3A%2F%2Ffile%2FUsers%2Fexample%2Fproject%2Fapp.ts%3A1%3A1) | Opens a file at line and column. |
 
 ### GitHub Copilot
 
@@ -261,9 +263,9 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `gh://<route>` | `gh://` | Short alias for GitHub Copilot app routes. |
-| `ghapp://<route>` | `ghapp://` | Opens GitHub app routes. |
-| `github-app://<route>` | `github-app://` | Opens GitHub app routes. |
+| `gh://<route>` | [`gh://`](https://f.github.io/awesome-deeplinks/open.html?url=gh%3A%2F%2F) | Short alias for GitHub Copilot app routes. |
+| `ghapp://<route>` | [`ghapp://`](https://f.github.io/awesome-deeplinks/open.html?url=ghapp%3A%2F%2F) | Opens GitHub app routes. |
+| `github-app://<route>` | [`github-app://`](https://f.github.io/awesome-deeplinks/open.html?url=github-app%3A%2F%2F) | Opens GitHub app routes. |
 
 ### Google Chrome
 
@@ -272,7 +274,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `google-chrome://<route>` | `google-chrome://` | Opens links in Google Chrome. |
+| `google-chrome://<route>` | [`google-chrome://`](https://f.github.io/awesome-deeplinks/open.html?url=google-chrome%3A%2F%2F) | Opens links in Google Chrome. |
 
 ### Keynote
 
@@ -281,7 +283,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `com.apple.iwork.keynote-share://<route>` | `com.apple.iwork.keynote-share://` | Handles Keynote share links. |
+| `com.apple.iwork.keynote-share://<route>` | [`com.apple.iwork.keynote-share://`](https://f.github.io/awesome-deeplinks/open.html?url=com.apple.iwork.keynote-share%3A%2F%2F) | Handles Keynote share links. |
 
 ### Numbers
 
@@ -290,7 +292,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `com.apple.iwork.numbers-share://<route>` | `com.apple.iwork.numbers-share://` | Handles Numbers share links. |
+| `com.apple.iwork.numbers-share://<route>` | [`com.apple.iwork.numbers-share://`](https://f.github.io/awesome-deeplinks/open.html?url=com.apple.iwork.numbers-share%3A%2F%2F) | Handles Numbers share links. |
 
 ### Ollama
 
@@ -299,7 +301,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `ollama://<route>` | `ollama://` | Opens Ollama app routes. |
+| `ollama://<route>` | [`ollama://`](https://f.github.io/awesome-deeplinks/open.html?url=ollama%3A%2F%2F) | Opens Ollama app routes. |
 
 ### OrbStack
 
@@ -308,7 +310,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `orbstack://<route>` | `orbstack://` | Opens OrbStack app routes. |
+| `orbstack://<route>` | [`orbstack://`](https://f.github.io/awesome-deeplinks/open.html?url=orbstack%3A%2F%2F) | Opens OrbStack app routes. |
 
 ### Pages
 
@@ -317,7 +319,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `com.apple.iwork.pages-share://<route>` | `com.apple.iwork.pages-share://` | Handles Pages share links. |
+| `com.apple.iwork.pages-share://<route>` | [`com.apple.iwork.pages-share://`](https://f.github.io/awesome-deeplinks/open.html?url=com.apple.iwork.pages-share%3A%2F%2F) | Handles Pages share links. |
 
 ### Raycast
 
@@ -326,8 +328,8 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `com.raycast://<route>` | `com.raycast://` | Alternate Raycast app scheme. |
-| `raycast://<route>` | `raycast://extensions` | Opens Raycast routes such as extensions. |
+| `com.raycast://<route>` | [`com.raycast://`](https://f.github.io/awesome-deeplinks/open.html?url=com.raycast%3A%2F%2F) | Alternate Raycast app scheme. |
+| `raycast://<route>` | [`raycast://extensions`](https://f.github.io/awesome-deeplinks/open.html?url=raycast%3A%2F%2Fextensions) | Opens Raycast routes such as extensions. |
 
 ### Safari
 
@@ -336,9 +338,9 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `prefs://<route>` | `prefs://` | Opens Safari preference routes. |
-| `x-safari-https://<route>` | `x-safari-https://` | Opens Safari HTTPS start-page routes. |
-| `x-webkit-app-launch://<route>` | `x-webkit-app-launch://` | Launches Safari web app routes. |
+| `prefs://<route>` | [`prefs://`](https://f.github.io/awesome-deeplinks/open.html?url=prefs%3A%2F%2F) | Opens Safari preference routes. |
+| `x-safari-https://<route>` | [`x-safari-https://`](https://f.github.io/awesome-deeplinks/open.html?url=x-safari-https%3A%2F%2F) | Opens Safari HTTPS start-page routes. |
+| `x-webkit-app-launch://<route>` | [`x-webkit-app-launch://`](https://f.github.io/awesome-deeplinks/open.html?url=x-webkit-app-launch%3A%2F%2F) | Launches Safari web app routes. |
 
 ### Setapp
 
@@ -347,7 +349,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `setappDiscovery://<route>` | `setappDiscovery://` | Opens Setapp discovery routes. |
+| `setappDiscovery://<route>` | [`setappDiscovery://`](https://f.github.io/awesome-deeplinks/open.html?url=setappDiscovery%3A%2F%2F) | Opens Setapp discovery routes. |
 
 ### Slack
 
@@ -356,7 +358,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `slack://<route>` | `slack://open` | Opens Slack app routes. |
+| `slack://<route>` | [`slack://open`](https://f.github.io/awesome-deeplinks/open.html?url=slack%3A%2F%2Fopen) | Opens Slack app routes. |
 
 ### Spotify
 
@@ -365,7 +367,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `spotify://<route>` | `spotify://open.spotify.com` | Opens Spotify content routes. |
+| `spotify://<route>` | [`spotify://open.spotify.com`](https://f.github.io/awesome-deeplinks/open.html?url=spotify%3A%2F%2Fopen.spotify.com) | Opens Spotify content routes. |
 
 ### Textream
 
@@ -374,7 +376,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `textream://<route>` | `textream://` | Opens Textream app routes. |
+| `textream://<route>` | [`textream://`](https://f.github.io/awesome-deeplinks/open.html?url=textream%3A%2F%2F) | Opens Textream app routes. |
 
 ### Visual Studio Code - Insiders
 
@@ -383,7 +385,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `vscode-insiders://file/<absolute-path>:<line>:<column>` | `vscode-insiders://file/Users/example/project/app.ts:1:1` | Opens a file at line and column in VS Code Insiders. |
+| `vscode-insiders://file/<absolute-path>:<line>:<column>` | [`vscode-insiders://file/Users/example/project/app.ts:1:1`](https://f.github.io/awesome-deeplinks/open.html?url=vscode-insiders%3A%2F%2Ffile%2FUsers%2Fexample%2Fproject%2Fapp.ts%3A1%3A1) | Opens a file at line and column in VS Code Insiders. |
 
 ### Windsurf - Next
 
@@ -392,7 +394,7 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `windsurf-next://<route>` | `windsurf-next://` | Opens Windsurf Next app routes. |
+| `windsurf-next://<route>` | [`windsurf-next://`](https://f.github.io/awesome-deeplinks/open.html?url=windsurf-next%3A%2F%2F) | Opens Windsurf Next app routes. |
 
 ### Xcode
 
@@ -401,13 +403,13 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `apple-reference-documentation://<route>` | `apple-reference-documentation://` | Opens Apple reference documentation. |
-| `doc://<route>` | `doc://` | Opens documentation links in Xcode. |
-| `interface-builder://<route>` | `interface-builder://` | Opens Interface Builder routes. |
-| `x-xcode-documentation://<route>` | `x-xcode-documentation://` | Opens Xcode documentation. |
-| `xcdevice://<route>` | `xcdevice://` | Opens Xcode device-management routes. |
-| `xcdoc://<route>` | `xcdoc://` | Opens XCDoc documentation routes. |
-| `xcode://<route>` | `xcode://` | Opens Xcode app routes. |
+| `apple-reference-documentation://<route>` | [`apple-reference-documentation://`](https://f.github.io/awesome-deeplinks/open.html?url=apple-reference-documentation%3A%2F%2F) | Opens Apple reference documentation. |
+| `doc://<route>` | [`doc://`](https://f.github.io/awesome-deeplinks/open.html?url=doc%3A%2F%2F) | Opens documentation links in Xcode. |
+| `interface-builder://<route>` | [`interface-builder://`](https://f.github.io/awesome-deeplinks/open.html?url=interface-builder%3A%2F%2F) | Opens Interface Builder routes. |
+| `x-xcode-documentation://<route>` | [`x-xcode-documentation://`](https://f.github.io/awesome-deeplinks/open.html?url=x-xcode-documentation%3A%2F%2F) | Opens Xcode documentation. |
+| `xcdevice://<route>` | [`xcdevice://`](https://f.github.io/awesome-deeplinks/open.html?url=xcdevice%3A%2F%2F) | Opens Xcode device-management routes. |
+| `xcdoc://<route>` | [`xcdoc://`](https://f.github.io/awesome-deeplinks/open.html?url=xcdoc%3A%2F%2F) | Opens XCDoc documentation routes. |
+| `xcode://<route>` | [`xcode://`](https://f.github.io/awesome-deeplinks/open.html?url=xcode%3A%2F%2F) | Opens Xcode app routes. |
 
 ### zoom.us
 
@@ -416,10 +418,10 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `callto://<route>` | `callto://` | Starts a Zoom call from a phone-style link. |
-| `sip://<route>` | `sip://` | Starts a SIP call in Zoom. |
-| `zoommtg://<route>?<parameters>` | `zoommtg://zoom.us/join?confno=123456789` | Joins a Zoom meeting by meeting number. |
-| `zoomus://<route>?<parameters>` | `zoomus://zoom.us/join?confno=123456789` | Opens Zoom meeting routes. |
+| `callto://<route>` | [`callto://`](https://f.github.io/awesome-deeplinks/open.html?url=callto%3A%2F%2F) | Starts a Zoom call from a phone-style link. |
+| `sip://<route>` | [`sip://`](https://f.github.io/awesome-deeplinks/open.html?url=sip%3A%2F%2F) | Starts a SIP call in Zoom. |
+| `zoommtg://<route>?<parameters>` | [`zoommtg://zoom.us/join?confno=123456789`](https://f.github.io/awesome-deeplinks/open.html?url=zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Fconfno%3D123456789) | Joins a Zoom meeting by meeting number. |
+| `zoomus://<route>?<parameters>` | [`zoomus://zoom.us/join?confno=123456789`](https://f.github.io/awesome-deeplinks/open.html?url=zoomus%3A%2F%2Fzoom.us%2Fjoin%3Fconfno%3D123456789) | Opens Zoom meeting routes. |
 
 ### ZoomLauncher
 
@@ -428,8 +430,8 @@ The app list below is seeded from local `/Applications` discovery and only inclu
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `zoommtg://<route>?<parameters>` | `zoommtg://zoom.us/join?confno=123456789` | Launches a Zoom meeting through ZoomLauncher. |
-| `zoomphonecall://<route>` | `zoomphonecall://` | Starts a Zoom Phone call. |
+| `zoommtg://<route>?<parameters>` | [`zoommtg://zoom.us/join?confno=123456789`](https://f.github.io/awesome-deeplinks/open.html?url=zoommtg%3A%2F%2Fzoom.us%2Fjoin%3Fconfno%3D123456789) | Launches a Zoom meeting through ZoomLauncher. |
+| `zoomphonecall://<route>` | [`zoomphonecall://`](https://f.github.io/awesome-deeplinks/open.html?url=zoomphonecall%3A%2F%2F) | Starts a Zoom Phone call. |
 
 ## Contributing
 

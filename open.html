@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Open Deeplink</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    body {
+      align-items: center;
+      display: grid;
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      place-items: center;
+    }
+
+    main {
+      max-width: 680px;
+      width: min(100%, 680px);
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      line-height: 1;
+      margin: 0 0 16px;
+    }
+
+    p {
+      color: color-mix(in srgb, CanvasText 72%, transparent);
+      margin: 0 0 20px;
+    }
+
+    code {
+      background: color-mix(in srgb, CanvasText 8%, transparent);
+      border-radius: 6px;
+      display: block;
+      font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-wrap: anywhere;
+      padding: 12px;
+    }
+
+    a {
+      align-items: center;
+      background: CanvasText;
+      border-radius: 8px;
+      color: Canvas;
+      display: inline-flex;
+      font-weight: 700;
+      margin-top: 20px;
+      min-height: 44px;
+      padding: 0 16px;
+      text-decoration: none;
+    }
+
+    a[aria-disabled="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Open Deeplink</h1>
+    <p id="message">Preparing the app link.</p>
+    <code id="target"></code>
+    <a id="open-link" href="#" aria-disabled="true">Open app link</a>
+  </main>
+
+  <script>
+    const blockedSchemes = new Set(["blob", "data", "file", "ftp", "http", "https", "javascript"]);
+    const params = new URLSearchParams(window.location.search);
+    const deeplink = params.get("url") || "";
+    const schemeMatch = deeplink.match(/^([A-Za-z][A-Za-z0-9+.-]{1,63}):\/\//);
+    const message = document.querySelector("#message");
+    const target = document.querySelector("#target");
+    const openLink = document.querySelector("#open-link");
+
+    target.textContent = deeplink || "No deeplink provided.";
+
+    if (!schemeMatch || blockedSchemes.has(schemeMatch[1].toLowerCase())) {
+      message.textContent = "This opener only accepts custom app URL schemes.";
+    } else {
+      message.textContent = "Your browser may ask before opening the app.";
+      openLink.href = deeplink;
+      openLink.removeAttribute("aria-disabled");
+      window.setTimeout(() => {
+        window.location.href = deeplink;
+      }, 250);
+    }
+  </script>
+</body>
+</html>

@@ -20,6 +20,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable
+from urllib.parse import quote
 
 
 DEFAULT_APP_DIRS = (
@@ -53,6 +54,8 @@ IGNORED_SCHEMES = {
     "ws",
     "wss",
 }
+
+DEEPLINK_OPENER_BASE = "https://f.github.io/awesome-deeplinks/open.html?url="
 
 KNOWN_EXAMPLES = {
     "cursor": "cursor://file/Users/example/project/app.ts:1:1",
@@ -141,6 +144,14 @@ def load_plist(path: Path) -> dict:
 
 def markdown_escape(value: str) -> str:
     return value.replace("|", "\\|").replace("\n", " ")
+
+
+def markdown_link_target(value: str) -> str:
+    return DEEPLINK_OPENER_BASE + quote(value, safe="")
+
+
+def markdown_example_link(value: str) -> str:
+    return f"[`{markdown_escape(value)}`]({markdown_link_target(value)})"
 
 
 def app_name_from_path(path: Path) -> str:
@@ -428,7 +439,7 @@ def app_report_to_markdown(report: AppReport) -> str:
                 + " | ".join(
                     [
                         f"`{markdown_escape(link.deeplink_format)}`",
-                        f"`{markdown_escape(link.example_link)}`",
+                        markdown_example_link(link.example_link),
                         markdown_escape(link.description),
                     ]
                 )

@@ -22,10 +22,10 @@ Every app belongs under a third-level heading:
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `app://<route>` | `app://example` | Opens the example route in App Name. Verified on macOS. |
+| `app://<route>` | [`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample) | Opens the example route in App Name. Verified on macOS. |
 ```
 
-Use backticks for the format and example link. Keep descriptions short, but include enough context for someone else to test the link.
+Use backticks for the format, and make the example column a clickable code link through the repo opener. Keep descriptions short, but include enough context for someone else to test the link.
 
 ## How To Extract
 
