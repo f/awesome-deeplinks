@@ -20,12 +20,21 @@ Every app belongs under a third-level heading:
 ```md
 ### App Name
 
+- Category: Developer Tools
+- Platforms: macOS (installed), iOS (documented)
+- Bundle ID: `com.example.app`
+- Source app: `/Applications/App Name.app`
+- Evidence: local `Info.plist`; official docs
+
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
 | `app://<route>` | [`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample) | Opens the example route in App Name. Verified on macOS. |
+| `app:<value>` | [`app:value`](https://f.github.io/awesome-deeplinks/open.html?url=app%3Avalue) | Opens a non-`//` URL-scheme form. |
 ```
 
 Use backticks for the format, and make the example column a clickable code link through the repo opener. Keep descriptions short, but include enough context for someone else to test the link.
+
+Category, platform, and evidence metadata are required for new app sections. Platform labels should distinguish installed-local evidence from documented cross-platform support.
 
 ## How To Extract
 
@@ -51,8 +60,10 @@ Before opening a pull request:
 
 - Confirm the app name and bundle ID are correct.
 - Confirm the scheme is registered by the app or documented by the vendor.
-- Skip generic `http://` and `https://` URLs.
+- Skip generic `http://` and `https://` URLs as catalog rows.
+- Keep `http://` or `https://` only when they are parameter values inside a custom-scheme deeplink.
 - Test route-specific examples with `open 'scheme://route'` when possible.
+- Test non-`//` scheme forms such as `spotify:track:<id>`, `sms:<phone-number>`, and `x-apple.systempreferences:<pane-id>` with the same care.
 - Replace account-specific IDs with placeholders such as `<workspace-id>`, `<channel-id>`, or `<repo-owner>`.
 - Explain whether a row is extracted, documented, or manually verified.
 - Keep the README alphabetized by app name when adding more than one app.

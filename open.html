@@ -77,7 +77,7 @@
     const blockedSchemes = new Set(["blob", "data", "file", "ftp", "http", "https", "javascript"]);
     const params = new URLSearchParams(window.location.search);
     const deeplink = params.get("url") || "";
-    const schemeMatch = deeplink.match(/^([A-Za-z][A-Za-z0-9+.-]{1,63}):\/\//);
+    const schemeMatch = deeplink.match(/^([A-Za-z][A-Za-z0-9+.-]{1,63}):/);
     const message = document.querySelector("#message");
     const target = document.querySelector("#target");
     const openLink = document.querySelector("#open-link");

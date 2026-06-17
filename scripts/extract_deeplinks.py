@@ -48,8 +48,6 @@ IGNORED_SCHEMES = {
     "ftp",
     "http",
     "https",
-    "mailto",
-    "tel",
     "urn",
     "ws",
     "wss",
@@ -69,10 +67,32 @@ KNOWN_EXAMPLES = {
     "firefox": "firefox://open-url?url=https://example.com",
     "onepassword": "onepassword://",
     "onepassword8": "onepassword8://",
-    "spotify": "spotify://open.spotify.com",
+    "spotify": "spotify:track:6rqhFgbbKwnb9MLmUQDhG6",
+    "tel": "tel:1-408-555-5555",
+    "tel-phoneapp": "tel-phoneapp://14085551212",
     "zoommtg": "zoommtg://zoom.us/join?confno=123456789",
     "zoomus": "zoomus://zoom.us/join?confno=123456789",
     "xcode": "xcode://",
+    "sms": "sms:1-408-555-1212",
+    "facetime": "facetime://user@example.com",
+    "facetime-group": "facetime-group://",
+    "facetime-open-link": "facetime-open-link://",
+    "facetime-audio": "facetime-audio://user@example.com",
+    "ichat": "iChat://user@example.com",
+    "im": "im://user@example.com",
+    "imessage": "imessage://user@example.com",
+    "mailto": "mailto:foo@example.com?subject=Hello",
+    "message": "message://%3Cmessage-id%3E",
+    "maps": "maps://?q=Coffee",
+    "map": "map://?q=Coffee",
+    "mapitem": "mapitem://",
+    "shortcuts": "shortcuts://run-shortcut?name=Example&input=text&text=Hello",
+    "shortcuts-production": "shortcuts-production://",
+    "workflow": "workflow://run-workflow?name=Example",
+    "x-apple.systempreferences": "x-apple.systempreferences:com.apple.Software-Update-Settings.extension",
+    "callto": "callto://14085551212",
+    "sip": "sip://user@example.com",
+    "zoomphonecall": "zoomphonecall://call?number=14085551212",
 }
 
 KNOWN_DESCRIPTIONS = {
@@ -94,27 +114,53 @@ KNOWN_DESCRIPTIONS = {
     "github-app": "Opens GitHub app routes.",
     "google-chrome": "Opens links in Google Chrome.",
     "interface-builder": "Opens Interface Builder routes.",
+    "facetime": "Starts a FaceTime call.",
+    "facetime-audio": "Starts a FaceTime Audio call.",
+    "facetime-group": "Opens FaceTime group-call routes.",
+    "facetime-open-link": "Opens FaceTime link routes.",
+    "ichat": "Opens legacy iChat/Messages routes.",
+    "im": "Opens instant-message routes.",
+    "imessage": "Starts an iMessage conversation.",
+    "itms-messages": "Opens Messages Store routes.",
+    "itms-messagess": "Opens secure Messages Store routes.",
+    "map": "Opens Maps search routes.",
+    "maps": "Opens Maps search routes.",
+    "message": "Opens a Mail message by Message-ID.",
+    "messages": "Opens Messages routes.",
+    "mail-pref-pane": "Opens Mail settings panes.",
+    "mailto": "Opens an email compose window.",
     "ollama": "Opens Ollama app routes.",
     "onepassword": "Opens 1Password app routes.",
     "onepassword8": "Opens 1Password 8 app routes.",
     "openai": "Opens OpenAI app routes.",
     "orbstack": "Opens OrbStack app routes.",
+    "phoneapp": "Opens Phone app routes.",
     "prefs": "Opens preference routes.",
     "raycast": "Opens Raycast routes.",
     "setappdiscovery": "Opens Setapp discovery routes.",
+    "shortcuts": "Opens or runs Shortcuts.",
+    "shortcuts-production": "Opens Shortcuts production routes.",
     "sip": "Starts a SIP call.",
     "slack": "Opens Slack app routes.",
-    "spotify": "Opens Spotify content routes.",
+    "sms": "Starts a message to a phone number.",
+    "sms-private": "Opens private Messages routes.",
+    "spotify": "Opens Spotify content by URI.",
+    "tel": "Starts a phone call.",
+    "tel-phoneapp": "Starts a Phone app call route.",
+    "telephony": "Opens telephony routes.",
     "textream": "Opens Textream app routes.",
     "vscode": "Opens a file at line and column.",
     "vscode-insiders": "Opens a file at line and column in VS Code Insiders.",
     "windsurf-next": "Opens Windsurf Next app routes.",
+    "workflow": "Opens legacy Workflow/Shortcuts routes.",
     "x-safari-https": "Opens Safari HTTPS start-page routes.",
     "x-webkit-app-launch": "Launches Safari web app routes.",
     "x-xcode-documentation": "Opens Xcode documentation.",
+    "x-apple.systempreferences": "Opens a System Settings pane.",
     "xcdevice": "Opens Xcode device-management routes.",
     "xcdoc": "Opens XCDoc documentation routes.",
     "xcode": "Opens Xcode app routes.",
+    "vmshow": "Opens voicemail routes.",
     "zoommtg": "Joins a Zoom meeting.",
     "zoomphonecall": "Starts a Zoom Phone call.",
     "zoomus": "Opens Zoom meeting routes.",
@@ -246,12 +292,35 @@ def example_for_scheme(scheme: str) -> str:
 
 
 def format_for_scheme(scheme: str) -> str:
+    normalized = scheme.lower()
     if scheme in {"cursor", "vscode", "vscode-insiders"}:
         return f"{scheme}://file/<absolute-path>:<line>:<column>"
     if scheme in {"google-chrome", "googlechrome", "googlechromes"}:
         return f"{scheme}://<host>/<path>"
     if scheme in {"zoommtg", "zoomus"}:
         return f"{scheme}://<route>?<parameters>"
+    if scheme in {"callto", "sip"}:
+        return f"{scheme}://<address>"
+    if scheme in {"facetime", "facetime-audio"}:
+        return f"{scheme}://<phone-or-email>"
+    if normalized == "message":
+        return "message://<message-id>"
+    if normalized in {"ichat", "im", "imessage"}:
+        return f"{scheme}://<handle>"
+    if normalized == "tel-phoneapp":
+        return "tel-phoneapp://<phone-number>"
+    if normalized == "zoomphonecall":
+        return "zoomphonecall://<route>"
+    if normalized == "spotify":
+        return "spotify:<type>:<id>"
+    if normalized == "sms":
+        return "sms:<phone-number>"
+    if normalized == "mailto":
+        return "mailto:<email>[?<headers>]"
+    if normalized == "tel":
+        return "tel:<phone-number>"
+    if normalized == "x-apple.systempreferences":
+        return "x-apple.systempreferences:<pane-id>[?<anchor>]"
     return f"{scheme}://<route>"
 
 

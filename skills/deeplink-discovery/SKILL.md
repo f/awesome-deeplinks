@@ -34,7 +34,9 @@ rg -n "[A-Za-z][A-Za-z0-9+.-]{1,63}://" "<App.app>/Contents"
 
 6. Search the web for documentation and examples before finalizing important app sections. Prefer official docs, then open-source repos/issues, then community posts.
 
-7. Promote only useful non-web custom deeplinks into `README.md`. Skip `http://` and `https://` schemes as catalog rows.
+7. Promote only useful non-web custom deeplinks into `README.md`. Skip `http://` and `https://` schemes as catalog rows, but allow them inside query parameter values when the custom scheme requires that.
+
+8. Categorize each app by app type and platform. Use `macOS (installed)` for local bundle evidence, and add `iOS`, `Android`, `Windows`, or `Linux` only when official docs, source, or credible app evidence support it.
 
 ## Web Enhancement Pass
 
@@ -51,6 +53,17 @@ Current high-value official sources:
 
 - Claude Desktop: <https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link>
 - Codex app: <https://developers.openai.com/codex/app/commands>
+- Cursor: <https://cursor.com/docs/reference/deeplinks>
+- Slack: <https://docs.slack.dev/interactivity/deep-linking/>
+- Raycast: <https://developers.raycast.com/information/lifecycle/deeplinks>
+- Apple Shortcuts open/create: <https://support.apple.com/guide/shortcuts/open-create-and-run-a-shortcut-apda283236d7/ios>
+- Apple Shortcuts run: <https://support.apple.com/guide/shortcuts/run-a-shortcut-from-a-url-apd624386f42/ios>
+- Apple FaceTime: <https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/FacetimeLinks/FacetimeLinks.html>
+- Apple SMS: <https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/SMSLinks/SMSLinks.html>
+- Apple Phone: <https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/PhoneLinks/PhoneLinks.html>
+- Apple Mail: <https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MailLinks/MailLinks.html>
+- Spotify URI docs: <https://developer.spotify.com/documentation/web-api/concepts/spotify-uris-ids>
+- Chrome for iOS: <https://chromium.googlesource.com/chromium/src/+/main/docs/ios/opening_links.md>
 
 Web evidence rules:
 
@@ -59,6 +72,7 @@ Web evidence rules:
 - Treat GitHub issues, snippets, blog posts, screenshots, and forum posts as leads unless confirmed by bundle/source or official docs.
 - Replace real tokens, auth codes, session IDs, file paths, and account identifiers with placeholders.
 - Do not add plain `http://` or `https://` rows. HTTPS may appear inside a parameter value, such as `imageUrl=<https-image-url>`, when the custom scheme requires it.
+- Remember that valid app links are not always `scheme://...`: Spotify uses `spotify:<type>:<id>`, SMS uses `sms:<phone-number>`, Phone uses `tel:<phone-number>`, Mail uses `mailto:<email>`, and System Settings uses `x-apple.systempreferences:<pane-id>`.
 
 ## Codebase Learnings
 
@@ -123,12 +137,21 @@ PY
 Every app entry must keep this table shape:
 
 ```md
+### App Name
+
+- Category: Developer Tools
+- Platforms: macOS (installed), iOS (documented)
+- Bundle ID: `com.example.app`
+- Source app: `/Applications/App Name.app`
+- Evidence: local `Info.plist`; official docs
+
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
 | `app://<route>` | [`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample) | What this route does and how it was verified. |
+| `app:<value>` | [`app:value`](https://f.github.io/awesome-deeplinks/open.html?url=app%3Avalue) | What this non-`//` route does and how it was verified. |
 ```
 
-Example links should be clickable code links through the repo opener: ``[`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample)``.
+Example links should be clickable code links through the repo opener: ``[`app://example`](https://f.github.io/awesome-deeplinks/open.html?url=app%3A%2F%2Fexample)`` and ``[`app:value`](https://f.github.io/awesome-deeplinks/open.html?url=app%3Avalue)``.
 
 Description wording:
 
