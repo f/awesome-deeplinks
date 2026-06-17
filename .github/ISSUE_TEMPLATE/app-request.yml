@@ -1,0 +1,31 @@
+name: App request
+description: Request deeplink discovery for an app.
+title: "Add deeplinks for <app name>"
+labels:
+  - app request
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      placeholder: Cursor
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: macOS
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: 1.0.0
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Add links to official docs, known schemes, or anything you have already tested.
+      placeholder: I found app://open in the app docs, but have not tested route details yet.

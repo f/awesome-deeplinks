@@ -1,0 +1,33 @@
+name: Deeplink correction
+description: Report an incorrect, stale, or unsafe deeplink row.
+title: "Fix deeplink for <app name>"
+labels:
+  - correction
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      placeholder: Slack
+    validations:
+      required: true
+  - type: input
+    id: deeplink
+    attributes:
+      label: Deeplink row
+      placeholder: slack://open
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong?
+      description: Explain whether the format, example, description, or privacy handling should change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Include app version, OS version, extractor output, docs, or manual test notes.
+      placeholder: Tested with app version 1.2.3 on macOS 15. The link opens the app but does not route to the expected view.

@@ -1,0 +1,31 @@
+name: Extractor bug
+description: Report a problem with scripts/extract_deeplinks.py.
+title: "Extractor: <short description>"
+labels:
+  - extractor
+  - bug
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: sh
+      placeholder: python3 scripts/extract_deeplinks.py Cursor --scan-bundle
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or traceback
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Python 3.12
