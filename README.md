@@ -132,7 +132,7 @@ The intended workflow is:
 | Communication & Meetings | [FaceTime](#facetime), [Phone](#phone), [Slack](#slack), [zoom.us](#zoom-us), [ZoomLauncher](#zoomlauncher) |
 | Communication & Messaging | [Beeper](#beeper), [Mail](#mail), [Messages](#messages) |
 | Design & Documents | [Image Playground](#image-playground), [Keynote](#keynote), [Numbers](#numbers), [Pages](#pages), [Textream](#textream) |
-| Developer Tools | [Cursor](#cursor), [GitHub Copilot](#github-copilot), [Ollama](#ollama), [OrbStack](#orbstack), [Visual Studio Code - Insiders](#visual-studio-code-insiders), [Windsurf - Next](#windsurf-next), [Xcode](#xcode) |
+| Developer Tools | [Claude Code](#claude-code), [Cursor](#cursor), [GitHub Copilot](#github-copilot), [Ollama](#ollama), [OrbStack](#orbstack), [Visual Studio Code - Insiders](#visual-studio-code-insiders), [Windsurf - Next](#windsurf-next), [Xcode](#xcode) |
 | Finance | [Stocks](#stocks) |
 | Media & Entertainment | [Spotify](#spotify) |
 | Navigation & Travel | [Maps](#maps) |
@@ -148,15 +148,16 @@ The intended workflow is:
 | Android (documented) | [Slack](#slack) |
 | Desktop clients (documented URI support) | [Spotify](#spotify) |
 | Linux (Zoom app) | [zoom.us](#zoom-us) |
+| Linux (documented) | [Claude Code](#claude-code) |
 | Windows (Zoom app) | [zoom.us](#zoom-us) |
-| Windows (documented) | [Claude](#claude), [Slack](#slack) |
+| Windows (documented) | [Claude](#claude), [Claude Code](#claude-code), [Slack](#slack) |
 | iOS (Zoom app) | [zoom.us](#zoom-us) |
 | iOS (documented Phone scheme) | [Phone](#phone) |
 | iOS (documented SMS scheme) | [Messages](#messages) |
 | iOS (documented) | [Slack](#slack) |
 | iOS/iPadOS (documented Chrome scheme) | [Google Chrome](#google-chrome) |
 | iOS/iPadOS (documented) | [FaceTime](#facetime), [Shortcuts](#shortcuts) |
-| macOS (installed) | [1Password](#1password), [App Store](#app-store), [Beeper](#beeper), [Books](#books), [Calendar](#calendar), [ChatGPT](#chatgpt), [Claude](#claude), [Codex](#codex), [Contacts](#contacts), [Cursor](#cursor), [Dictionary](#dictionary), [FaceTime](#facetime), [FindMy](#findmy), [Font Book](#font-book), [Freeform](#freeform), [Games](#games), [GitHub Copilot](#github-copilot), [Google Chrome](#google-chrome), [Image Playground](#image-playground), [Journal](#journal), [Keynote](#keynote), [Mail](#mail), [Maps](#maps), [Messages](#messages), [Music](#music), [News](#news), [Notes](#notes), [Numbers](#numbers), [Ollama](#ollama), [OrbStack](#orbstack), [Pages](#pages), [Passwords](#passwords), [Phone](#phone), [Photos](#photos), [Podcasts](#podcasts), [Raycast](#raycast), [Reminders](#reminders), [Safari](#safari), [Setapp](#setapp), [Shortcuts](#shortcuts), [Slack](#slack), [Spotify](#spotify), [Stocks](#stocks), [System Settings](#system-settings), [Textream](#textream), [Tips](#tips), [TV](#tv), [Visual Studio Code - Insiders](#visual-studio-code-insiders), [Weather](#weather), [Windsurf - Next](#windsurf-next), [Xcode](#xcode), [zoom.us](#zoom-us), [ZoomLauncher](#zoomlauncher) |
+| macOS (installed) | [1Password](#1password), [App Store](#app-store), [Beeper](#beeper), [Books](#books), [Calendar](#calendar), [ChatGPT](#chatgpt), [Claude](#claude), [Claude Code](#claude-code), [Codex](#codex), [Contacts](#contacts), [Cursor](#cursor), [Dictionary](#dictionary), [FaceTime](#facetime), [FindMy](#findmy), [Font Book](#font-book), [Freeform](#freeform), [Games](#games), [GitHub Copilot](#github-copilot), [Google Chrome](#google-chrome), [Image Playground](#image-playground), [Journal](#journal), [Keynote](#keynote), [Mail](#mail), [Maps](#maps), [Messages](#messages), [Music](#music), [News](#news), [Notes](#notes), [Numbers](#numbers), [Ollama](#ollama), [OrbStack](#orbstack), [Pages](#pages), [Passwords](#passwords), [Phone](#phone), [Photos](#photos), [Podcasts](#podcasts), [Raycast](#raycast), [Reminders](#reminders), [Safari](#safari), [Setapp](#setapp), [Shortcuts](#shortcuts), [Slack](#slack), [Spotify](#spotify), [Stocks](#stocks), [System Settings](#system-settings), [Textream](#textream), [Tips](#tips), [TV](#tv), [Visual Studio Code - Insiders](#visual-studio-code-insiders), [Weather](#weather), [Windsurf - Next](#windsurf-next), [Xcode](#xcode), [zoom.us](#zoom-us), [ZoomLauncher](#zoomlauncher) |
 
 ## Apps
 
@@ -169,6 +170,7 @@ The app list below is seeded from local `/Applications`, `~/Applications`, and `
 - [Calendar](#calendar)
 - [ChatGPT](#chatgpt)
 - [Claude](#claude)
+- [Claude Code](#claude-code)
 - [Codex](#codex)
 - [Contacts](#contacts)
 - [Cursor](#cursor)
@@ -326,9 +328,12 @@ The app list below is seeded from local `/Applications`, `~/Applications`, and `
 | `claude://claude.ai/chat/<conversation-id>` | [`claude://claude.ai/chat/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fchat%2F00000000-0000-0000-0000-000000000000) | Opens an existing Claude chat. |
 | `claude://claude.ai/project/<project-id>` | [`claude://claude.ai/project/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fproject%2F00000000-0000-0000-0000-000000000000) | Opens a Claude project. |
 | `claude://code/new[?q=<text>&folder=<absolute-path>&file=<absolute-path>]` | [`claude://code/new?q=Fix%20the%20tests&folder=%2FUsers%2Fme%2Fproject`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fnew%3Fq%3DFix%2520the%2520tests%26folder%3D%252FUsers%252Fme%252Fproject) | Starts Claude Code with prompt and workspace context. |
+| `claude://code/continue?session=last` | [`claude://code/continue?session=last`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fcontinue%3Fsession%3Dlast) | Focuses the most recently used Claude Code session in Claude Desktop. Undocumented; verified on macOS. |
+| `claude://code/continue?session=local_<session-id>` | [`claude://code/continue?session=local_00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fcontinue%3Fsession%3Dlocal_00000000-0000-0000-0000-000000000000) | Focuses a specific Claude Code session. The id is the record filename in `~/Library/Application Support/Claude/claude-code-sessions/`. Undocumented; verified on macOS. |
+| `claude://code/needs-input` | [`claude://code/needs-input`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcode%2Fneeds-input) | Focuses the Claude Code session that has waited longest for a permission answer. Undocumented; verified on macOS. |
 | `claude://cowork/new[?q=<text>&folder=<absolute-path>&file=<absolute-path>]` | [`claude://cowork/new?q=Review%20this&folder=%2FUsers%2Fme%2Fproject&file=%2FUsers%2Fme%2Fproject%2Fapp.ts`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcowork%2Fnew%3Fq%3DReview%2520this%26folder%3D%252FUsers%252Fme%252Fproject%26file%3D%252FUsers%252Fme%252Fproject%252Fapp.ts) | Starts Claude Cowork with optional folder and file context. |
 | `claude://cowork/shared-artifact?uuid=<uuid>` | [`claude://cowork/shared-artifact?uuid=00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fcowork%2Fshared-artifact%3Fuuid%3D00000000-0000-0000-0000-000000000000) | Opens a shared Cowork artifact. |
-| `claude://resume?session=<uuid>` | [`claude://resume?session=00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fresume%3Fsession%3D00000000-0000-0000-0000-000000000000) | Candidate route for resuming a local session. |
+| `claude://resume?session=<uuid>` | [`claude://resume?session=00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fresume%3Fsession%3D00000000-0000-0000-0000-000000000000) | Imports a Claude Code CLI session by its transcript UUID from `~/.claude/projects/`. Verified on macOS; sessions started in the desktop app get a duplicate entry (anthropics/claude-code#80773). |
 | `claude://login/google-auth?code=<code>&anon_id=<id>` | [`claude://login/google-auth?code=AUTH_CODE&anon_id=anon_123`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Flogin%2Fgoogle-auth%3Fcode%3DAUTH_CODE%26anon_id%3Danon_123) | Completes Google sign-in. |
 | `claude://claude.ai/magic-link#<token>:<secret>` | [`claude://claude.ai/magic-link#token:secret`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fmagic-link%23token%3Asecret) | Completes magic-link sign-in. |
 | `claude://claude.ai/sso-callback?<query>` | [`claude://claude.ai/sso-callback?code=AUTH_CODE&state=STATE`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fsso-callback%3Fcode%3DAUTH_CODE%26state%3DSTATE) | Completes SSO sign-in. |
@@ -344,6 +349,22 @@ The app list below is seeded from local `/Applications`, `~/Applications`, and `
 | `claude://claude.ai/local_sessions/<session-id>` | [`claude://claude.ai/local_sessions/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Flocal_sessions%2F00000000-0000-0000-0000-000000000000) | Opens a local Claude session route. |
 | `claude://claude.ai/claude-code-desktop/<route>` | [`claude://claude.ai/claude-code-desktop/session`](https://f.github.io/awesome-deeplinks/open.html?url=claude%3A%2F%2Fclaude.ai%2Fclaude-code-desktop%2Fsession) | Opens Claude Code Desktop routes. |
 
+<a id="claude-code"></a>
+
+### Claude Code
+
+- Category: Developer Tools
+- Platforms: macOS (installed), Linux (documented), Windows (documented)
+- Bundle ID: `com.anthropic.claude-code-url-handler`
+- Source app: `~/Applications/Claude Code URL Handler.app`
+- Evidence: local `Info.plist`; [Claude Code deep link docs](https://code.claude.com/docs/en/deep-links)
+
+| Deeplink format | Example link | Description |
+| --- | --- | --- |
+| `claude-cli://open` | [`claude-cli://open`](https://f.github.io/awesome-deeplinks/open.html?url=claude-cli%3A%2F%2Fopen) | Opens a new Claude Code terminal session in the home directory. The handler is registered after the first prompt of an interactive `claude` session. |
+| `claude-cli://open?cwd=<absolute-path>&q=<text>` | [`claude-cli://open?cwd=%2FUsers%2Fme%2Fproject&q=Fix%20the%20tests`](https://f.github.io/awesome-deeplinks/open.html?url=claude-cli%3A%2F%2Fopen%3Fcwd%3D%252FUsers%252Fme%252Fproject%26q%3DFix%2520the%2520tests) | Opens a new terminal session in a directory with a prefilled prompt. Documented. |
+| `claude-cli://open?repo=<repo-owner>/<repo-name>&q=<text>` | [`claude-cli://open?repo=acme%2Fpayments&q=Review%20open%20PRs`](https://f.github.io/awesome-deeplinks/open.html?url=claude-cli%3A%2F%2Fopen%3Frepo%3Dacme%252Fpayments%26q%3DReview%2520open%2520PRs) | Opens a new terminal session in the local clone last used for that GitHub slug. `cwd` takes precedence when both are set. Documented. |
+
 <a id="codex"></a>
 
 ### Codex
@@ -356,9 +377,9 @@ The app list below is seeded from local `/Applications`, `~/Applications`, and `
 
 | Deeplink format | Example link | Description |
 | --- | --- | --- |
-| `codex://threads/new[?<query>]` | [`codex://threads/new?prompt=Fix%20CI&path=%2FUsers%2Fme%2Fproject`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2Fnew%3Fprompt%3DFix%2520CI%26path%3D%252FUsers%252Fme%252Fproject) | Starts a new local thread. |
-| `codex://new?prompt=<text>&originUrl=<git-remote-url>&path=<absolute-path>` | [`codex://new?prompt=Review%20this&originUrl=git%40github.com%3Aopenai%2Fexample.git&path=%2FUsers%2Fme%2Fproject`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fnew%3Fprompt%3DReview%2520this%26originUrl%3Dgit%2540github.com%253Aopenai%252Fexample.git%26path%3D%252FUsers%252Fme%252Fproject) | Alias for creating a new local thread with context. |
-| `codex://threads/<thread-id>` | [`codex://threads/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2F00000000-0000-0000-0000-000000000000) | Opens a local thread by session UUID. |
+| `codex://threads/new[?prompt=<text>&path=<absolute-path>&originUrl=<git-remote-url>]` | [`codex://threads/new?prompt=Fix%20CI&path=%2FUsers%2Fme%2Fproject`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2Fnew%3Fprompt%3DFix%2520CI%26path%3D%252FUsers%252Fme%252Fproject) | Starts a new local thread with optional prefilled prompt, working directory, and origin repo. Documented; verified on macOS. |
+| `codex://new?prompt=<text>&originUrl=<git-remote-url>&path=<absolute-path>` | [`codex://new?prompt=Review%20this&originUrl=git%40github.com%3Aopenai%2Fexample.git&path=%2FUsers%2Fme%2Fproject`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fnew%3Fprompt%3DReview%2520this%26originUrl%3Dgit%2540github.com%253Aopenai%252Fexample.git%26path%3D%252FUsers%252Fme%252Fproject) | Alias for creating a new local thread with context. Requires at least one query parameter. |
+| `codex://threads/<thread-id>` | [`codex://threads/00000000-0000-0000-0000-000000000000`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fthreads%2F00000000-0000-0000-0000-000000000000) | Opens a local thread by session UUID. Copy one from a chat's context menu (Copy deeplink) or with Cmd+Opt+L. Documented; verified on macOS. |
 | `codex://settings[/<section>]` | [`codex://settings/connections`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fconnections) | Opens Codex settings or a settings subsection. |
 | `codex://settings/browser-use` | [`codex://settings/browser-use`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fbrowser-use) | Opens browser-use settings. |
 | `codex://settings/computer-use/google-chrome` | [`codex://settings/computer-use/google-chrome`](https://f.github.io/awesome-deeplinks/open.html?url=codex%3A%2F%2Fsettings%2Fcomputer-use%2Fgoogle-chrome) | Opens Chrome computer-use settings. |
